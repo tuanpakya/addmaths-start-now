@@ -168,13 +168,21 @@ detik_html = ('<!-- DRAF: gambar pelajar dan keratan akhbar masih contoh. -->' i
   + '<article class="akh"><header><span>' + akhbar['ruang'] + '</span><strong>' + akhbar['nama'] + '</strong><span>' + ('Contoh keratan' if akhbar['contoh'] else '') + '</span></header>'
   + '<h3>' + akhbar['tajuk'] + '</h3><div class="akh-i"><figure><img src="aset/cikgu-mengajar.webp" alt="" loading="lazy"><figcaption>' + akhbar['kapsyen'] + '</figcaption></figure><div>' + ''.join(f'<p>{p}</p>' for p in akhbar['isi']) + '</div></div></article></div></section>')
 
-# ---- NILAI RM35: (mockup, tajuk, penerangan)
-nilai = [('mock-live','Kelas live','3 – 4½ jam seminggu, anak boleh terus bertanya.'),
-  ('mock-rakaman','Rakaman Full HD','Ulang tonton tanpa had sehingga SPM 2027.'),
-  ('mock-buku','Buku modul hardcopy','Buku bercetak, dihantar ke rumah.'),
-  ('mock-group','Group study WhatsApp','Tempat anak bertanya di luar waktu kelas.'),
-  ('mock-portal','Akses Learning Portal','Jadual, Zoom, latihan dan rakaman di satu tempat.')]
-nilai_html = '<ul class="nl">' + ''.join(f'<li><div class="mok-g"><img src="aset/{n}.webp" alt="" loading="lazy"></div><h3>{t}</h3><p>{p}</p></li>' for n, t, p in nilai) + '</ul>'
+# ---- BUNDLE RM35. Kanvas 1100x640; gambar di tengah (x 230-870).
+# (tajuk, penerangan, sisi, y label, lengkung anak panah dari label ke barang)
+bundle = [
+  ('Kelas live', 'Kelas Asas Bab, Kelas Utama dan Kelas Tutorial, 3 – 4½ jam seminggu.', 'ki', 60, 'M56 74 C120 38 205 46 253 102'),
+  ('Rakaman Full HD', 'Ulang tonton tanpa had sehingga SPM 2027.', 'ki', 380, 'M56 394 C110 358 185 362 233 398'),
+  ('Buku modul hardcopy', 'Buku bercetak, dihantar ke rumah.', 'bw', 0, 'M411 562 C406 522 440 502 488 497'),
+  ('Learning Portal', 'Jadual, Zoom, latihan dan rakaman di satu tempat.', 'ka', 60, 'M1044 74 C985 38 912 44 868 100'),
+  ('Group study WhatsApp', 'Tempat anak bertanya di luar waktu kelas.', 'ka', 380, 'M1044 394 C995 358 925 356 876 384')]
+TITIK = [(6, 9), (5, 92), (42, 97), (64, 7), (78, 97)]   # kedudukan nombor atas gambar (telefon), peratus
+bundle_html = ('<div class="bdl"><div class="bdl-g"><img src="aset/bundle.webp" alt="Pelajar memegang buku modul, dikelilingi kelas live, rakaman, Learning Portal dan group study" width="1400" height="928" loading="lazy">'
+  + ''.join(f'<b class="bdl-t" style="left:{x}%;top:{y}%" aria-hidden="true">{n}</b>' for n, (x, y) in enumerate(TITIK, 1)) + '</div>'
+  + '<svg class="bdl-p" viewBox="0 0 1100 640" aria-hidden="true"><defs><marker id="ap" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="17" markerHeight="17" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 8 5 1 9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></marker>'
+  + ''.join(f'<mask id="bm{n}" maskUnits="userSpaceOnUse" x="0" y="0" width="1100" height="640"><path class="bdl-m" pathLength="1" style="--n:{n}" d="{b[4]}"/></mask>' for n, b in enumerate(bundle, 1)) + '</defs>'
+  + ''.join(f'<g mask="url(#bm{n})"><path d="{b[4]}" fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-dasharray="0 9" marker-end="url(#ap)"/></g>' for n, b in enumerate(bundle, 1)) + '</svg>'
+  + '<ol class="bdl-l">' + ''.join(f'<li class="b-{b[2]}" style="--y:{b[3]/6.4:.2f}%"><b>{n}</b><div><h3>{b[0]}</h3><p>{b[1]}</p></div></li>' for n, b in enumerate(bundle, 1)) + '</ol></div>')
 
 testi_html = ('<!-- DRAF: testimoni masih contoh. Nota ini tidak kelihatan pada page, tetapi menahan bina-live.py. -->' if ada_contoh else '') + '<ul class="wa-g" tabindex="0" aria-label="Testimoni WhatsApp">' + ''.join(kad_testi(*t) for t in testi) + '</ul>'
 
@@ -234,9 +242,13 @@ body{margin:0}html{scroll-behavior:smooth}
 .eb .akh header{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:14px;border-bottom:4px double #1c1a16;padding-bottom:10px;font-size:15px;font-weight:700}.eb .akh header span:last-child{text-align:right;color:#a83200}.eb .akh strong{font:900 clamp(27px,4.600vw,48px)/1 Georgia,serif}
 .eb .akh h3{font:700 clamp(27px,3.800vw,42px)/1.12 Georgia,serif;margin:20px 0 18px;color:#1c1a16}.eb .akh-i{display:grid;grid-template-columns:1.1fr 1fr;gap:26px}.eb .akh figure{margin:0}.eb .akh figure img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;filter:grayscale(1) contrast(1.08)}.eb .akh figcaption{font-size:14px;margin-top:7px;color:#4d483d}.eb .akh p{font:400 17px/1.5 Georgia,serif;color:#1c1a16}.eb .akh p+p{margin-top:10px}
 @media(max-width:700px){.eb .stk{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:6px}.eb .stk-b{display:contents}.eb .stk img{width:100%;height:auto;border-width:6px;border-radius:15px}.eb .stk img+img{margin-left:0}.eb .stk .s-l{grid-column:span 2}.eb .stk .s-p{aspect-ratio:1}.eb .akh{margin-top:48px}.eb .akh-i{grid-template-columns:1fr}.eb .akh header{grid-template-columns:1fr 1fr}.eb .akh strong{grid-column:1/-1;grid-row:1;text-align:center;font-size:34px}}
-.eb #daftar{scroll-margin-top:20px}.eb .pkj{text-align:center}.eb .pkj img{display:block;width:100%;max-width:900px;height:auto;margin:26px auto 34px;filter:drop-shadow(0 18px 26px rgb(3 14 36/.45))}
-.eb .nl{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:30px 26px;text-align:left}.eb .nl li{grid-column:span 2}.eb .nl li:nth-child(n+4){grid-column:span 3}.eb .nl .mok-g{padding:22px;margin-bottom:16px;border-radius:20px}.eb .nl .mok-g img{width:100%;height:clamp(170px,17vw,230px);object-fit:contain;margin:0;max-width:none;filter:drop-shadow(0 12px 14px rgb(6 26 61/.26))}.eb .nl p{margin-top:4px;font-size:17px}
-@media(max-width:700px){.eb .nl{grid-template-columns:1fr;gap:28px}.eb .nl li,.eb .nl li:nth-child(n+4){grid-column:auto}.eb .nl .mok-g img{height:200px}}
+.eb #daftar{scroll-margin-top:20px}.eb .pkj{text-align:center}
+.eb .bdl{position:relative;max-width:1100px;margin:20px auto 64px;aspect-ratio:1100/640}.eb .bdl-g{position:absolute;left:20.900%;top:0;width:58.200%;height:88%;display:flex;align-items:center}.eb .bdl-g img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 26px rgb(3 14 36/.45))}
+.eb .bdl-p{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.eb .bdl-m{fill:none;stroke:#fff;stroke-width:34;stroke-dasharray:1.300;stroke-dashoffset:0}
+.eb .bdl-l{list-style:none;margin:0;padding:0;text-align:left}.eb .bdl-l li{position:absolute;top:var(--y);width:19%}.eb .bdl-l .b-ki{left:0}.eb .bdl-l .b-ka{right:0;text-align:right}.eb .bdl-l .b-ka b{margin-left:auto}.eb .bdl-l .b-bw{top:88.500%;left:50%;width:auto;transform:translateX(-50%);display:flex;gap:14px;align-items:center}.eb .bdl-l h3{font-size:20px;line-height:1.2}.eb .bdl-l p{font-size:16px;margin-top:4px}
+.eb .bdl-l b,.eb .bdl-t{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--o);color:var(--n);font:800 21px/1 Outfit,sans-serif;flex:none}.eb .bdl-l b{margin-bottom:10px}.eb .bdl-l .b-bw b{margin:0}.eb .bdl-t{display:none}
+@media(prefers-reduced-motion:no-preference){.eb .bdl.sedia .bdl-m{stroke-dashoffset:1.300}.eb .bdl.sedia.jalan .bdl-m{stroke-dashoffset:0;transition:stroke-dashoffset .7s ease-out calc(var(--n)*.25s)}}
+@media(max-width:960px){.eb .bdl{aspect-ratio:auto;margin-bottom:48px}.eb .bdl-g{position:relative;left:auto;width:100%;max-width:640px;height:auto;margin:0 auto}.eb .bdl-p{display:none}.eb .bdl-t{display:grid;position:absolute;width:32px;height:32px;font-size:17px;transform:translate(-50%,-50%);border:2px solid #fff}.eb .bdl-l{display:grid;gap:18px;margin:28px auto 0;max-width:560px}.eb .bdl-l li,.eb .bdl-l .b-bw{position:static;width:auto;transform:none;display:flex;gap:14px;align-items:flex-start}.eb .bdl-l .b-ka{text-align:left}.eb .bdl-l b,.eb .bdl-l .b-ka b,.eb .bdl-l .b-bw b{margin:0;width:36px;height:36px;font-size:18px}}
 .eb .sub{font-size:20px;max-width:31em;margin-bottom:28px}
 .eb .btn{display:inline-block;background:var(--o);color:var(--n);font:800 20px/1.3 Outfit,system-ui,sans-serif;padding:19px 36px;border-radius:14px;text-decoration:none;transition:background-color .2s}
 .eb .btn:hover{background:#ffbd52}.eb a:focus-visible,.eb summary:focus-visible{outline:3px solid #3f8cff;outline-offset:3px}
@@ -287,7 +299,7 @@ body{margin:0}html{scroll-behavior:smooth}
 .eb .tl.gerak .bln:not(.on) .kd{opacity:0;transform:translateX(-28px)}.eb .tl.gerak .bln:nth-child(even):not(.on) .kd{transform:translateX(28px)}
 .eb .tl.gerak .bln:not(.on):before{background:#fff;box-shadow:0 0 0 3px #b9c6dc;transform:scale(.7)}.eb .tl .bln.on .kd{border-color:var(--o)}
 .eb .harga{max-width:600px;margin:0 auto;background:#fff;color:var(--n);border-radius:28px;border-top:12px solid var(--o);padding:clamp(28px,5vw,48px);text-align:center}.eb .harga p{color:var(--t)}.eb .harga .rm{font:800 clamp(72px,11vw,104px)/1 Outfit,sans-serif;color:var(--n);margin:18px 0 4px}
-.eb .harga ul{text-align:left;margin:26px 0;border-top:1px solid #dde4f0}.eb .harga li{padding:12px 0;border-bottom:1px solid #dde4f0}
+.eb .harga ul{text-align:left;margin:26px 0;border-top:1px solid #dde4f0}.eb .harga li{position:relative;padding:12px 0 12px 42px;border-bottom:1px solid #dde4f0}.eb .harga ul{list-style:none;padding-left:0}.eb .harga li::before{content:"";position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:#1d7d35 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m8 14.500 4 4 8-9'/%3E%3C/svg%3E") center/100%}
 .eb .slot{border:2px dashed #8593b3;border-radius:14px;padding:44px 20px}.eb .harga .slot b{color:var(--n)}
 .eb .slot.dr{border-color:var(--o);padding:14px 20px;margin-bottom:28px;text-align:center}
 .eb .wa-g{columns:3;column-gap:22px}.eb .wa-k{position:relative;break-inside:avoid;margin-bottom:22px;border-radius:18px;overflow:hidden;background:#efe7dc}
@@ -359,7 +371,7 @@ body = f"""
 
 <section><div class="w"><div class="hd"><h2>Apa kata <span class="or"><span style="white-space:nowrap">ibu bapa</span> dan pelajar</span></h2></div>{testi_html}{btn()}</div></section>
 
-<section class="n2"><div class="w pkj"><h2>Semua ini <span class="or">untuk RM35 sebulan</span></h2><img src="aset/pakej.webp" alt="Pakej AddMaths – Start Now: buku modul, kelas live, rakaman, Kelas Asas Bab, Kelas Utama dan Kelas Tutorial" width="1400" height="928" loading="lazy">{nilai_html}</div><div class="harga" id="daftar"><h2>Daftarkan anak anda</h2><p style="font-size:19px;margin-top:10px">Bagi anak anda peluang mula semula AddMaths dengan asas dan kaedah yang betul.</p><p class="rm">RM35</p><p><b style="color:inherit">untuk sebulan.</b> Tiada potongan automatik. Nak sambung bulan depan, buka semula page ini dan bayar lagi.</p>
+<section class="n2"><div class="w pkj"><h2>Semua ini <span class="or">untuk RM35 sebulan</span></h2>{bundle_html}</div><div class="harga" id="daftar"><h2>Daftarkan anak anda</h2><p style="font-size:19px;margin-top:10px">Bagi anak anda peluang mula semula AddMaths dengan asas dan kaedah yang betul.</p><p class="rm">RM35</p><p><b style="color:inherit">untuk sebulan.</b> Tiada potongan automatik. Nak sambung bulan depan, buka semula page ini dan bayar lagi.</p>
 <ul><li><b>Kelas Asas Bab</b>, baiki asas sebelum masuk bab baru</li><li><b>Kelas Utama</b>, kupasan mendalam setiap topik</li><li><b>Kelas Tutorial</b>, latihan pelbagai aras selepas setiap bab</li><li>Kelas live 3 – 4½ jam seminggu</li><li>Rakaman Full HD, ulang tonton tanpa had</li><li>Buku modul hardcopy dihantar ke rumah</li><li>Group study WhatsApp</li><li>Akses Learning Portal</li></ul><p style="margin-bottom:18px"><b style="color:inherit">Tempat terhad.</b></p>{borang}</div></section>
 
 <section class="cerah"><div class="w faq"><div class="hd"><h2>Soalan lazim</h2></div>{faq_html}
@@ -414,6 +426,8 @@ JS = """<script>
     if('IntersectionObserver' in window)new IntersectionObserver(function(x){mq.classList.toggle('luar',!x[0].isIntersecting)}).observe(mq);
   }
 })();
+
+(function(){var b=document.querySelector('.eb .bdl');if(!b||!('IntersectionObserver' in window))return;b.classList.add('sedia');new IntersectionObserver(function(e,o){if(e[0].isIntersecting){b.classList.add('jalan');o.disconnect()}},{threshold:.35}).observe(b)})();
 </script>"""
 html = f'<!DOCTYPE html>\n<html lang="ms"><head><meta charset="UTF-8"><title>AddMaths – Start Now | Kelas Online Matematik Tambahan</title>\n<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">\n<style>{CSS}</style></head><body><div class="eb">{body}</div>{JS}</body></html>\n'
 out = Path(__file__).with_name('draf.html')
