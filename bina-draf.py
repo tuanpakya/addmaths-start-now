@@ -82,9 +82,9 @@ vektor = '<path d="M0 0L120-70M104-73L120-70L112-56"/><path class="ox" d="M120-7
 kuad = '<text font-size="27" y="0">x =</text><path d="M48-9H232"/><text font-size="24" x="56" y="-18">−b ± √(b² − 4ac)</text><text font-size="24" x="126" y="18">2a</text>'
 dydx = '<text font-size="27" x="0" y="-10">dy</text><path d="M-2-2H36"/><text font-size="27" x="0" y="24">dx</text>'
 def latar(kelas, w, h, isi, id): return f'<svg class="lt {kelas}" viewBox="0 0 {w} {h}" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false"><defs><pattern id="{id}" width="40" height="40" patternUnits="userSpaceOnUse"><path class="kt" d="M40 0H0V40"/></pattern></defs><rect class="kp" width="{w}" height="{h}" fill="url(#{id})"/>{isi}</svg>'
-hero_latar = latar('lt-d', 1440, 870, g(1335, 200, parabola, .9) + g(690, 84, sinus, .8) + g(20, 700, segi, .72) + g(500, 846, vektor, .55) + g(1150, 826, kuad, .95) + g(70, 90, dydx, 1.1)
-  + fx(190, 74, 'f(x) = ax² + bx + c', 25) + fx(1040, 90, '∫ xⁿ dx', 30, -5) + fx(180, 830, 'a² = b² + c² − 2bc kos A', 23) + fx(50, 430, 'logₐ x', 28, -8) + fx(800, 830, 'Tₙ = arⁿ⁻¹', 26, 4) + fx(1340, 520, 'ⁿCᵣ', 32, 8), 'kg1') \
-  + latar('lt-m', 390, 1434, g(326, 100, parabola, .5) + fx(20, 38, 'f(x) = ax² + bx + c', 17) + fx(290, 482, '∫ xⁿ dx', 21, -6) + fx(20, 1412, 'a² = b² + c² − 2bc kos A', 16) + fx(290, 1412, 'Tₙ = arⁿ⁻¹', 17), 'kg2')
+hero_latar = latar('lt-d', 1440, 1004, g(1345, 250, parabola, .72) + g(440, 96, sinus, .8) + g(20, 800, segi, .72) + g(500, 980, vektor, .55) + g(1150, 962, kuad, .95) + g(70, 120, dydx, 1.1)
+  + fx(180, 104, 'f(x) = ax² + bx + c', 25) + fx(1300, 90, '∫ xⁿ dx', 30, -5) + fx(180, 966, 'a² = b² + c² − 2bc kos A', 23) + fx(50, 480, 'logₐ x', 28, -8) + fx(800, 966, 'Tₙ = arⁿ⁻¹', 26, 4) + fx(1335, 560, 'ⁿCᵣ', 32, 8), 'kg1') \
+  + latar('lt-m', 390, 1315, g(326, 100, parabola, .5) + fx(20, 38, 'f(x) = ax² + bx + c', 17) + fx(290, 482, '∫ xⁿ dx', 21, -6) + fx(20, 1294, 'a² = b² + c² − 2bc kos A', 16) + fx(290, 1294, 'Tₙ = arⁿ⁻¹', 17), 'kg2')
 
 # Header hidup: teks formula ditaip huruf demi huruf, garisan dilukis, tahan, padam, ulang setiap 14 saat.
 def hidupkan(svg):
@@ -166,6 +166,7 @@ body{margin:0}html{scroll-behavior:smooth}
 .eb .lt{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#9fc0f5;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;opacity:.34;pointer-events:none}.eb .lt-m{display:none}
 .eb .lt text{fill:#b9d2fa;stroke:none;font-family:Cambria,"Times New Roman",serif;font-style:italic}.eb .lt .ox{stroke:var(--o)}.eb .lt .od{fill:var(--o);stroke:none}.eb .lt .pk{stroke-width:1.3}.eb .lt .kt{stroke:#6f95d6;stroke-width:1;opacity:.42}.eb .lt .kp{stroke:none}
 .eb .hero{background:radial-gradient(circle at 88% 12%,rgb(255 165 20/.24),transparent 44%)}
+.eb .poster{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;filter:drop-shadow(0 18px 30px rgb(0 0 0/.38))}
 .eb .sub{font-size:20px;max-width:31em;margin-bottom:28px}
 .eb .btn{display:inline-block;background:var(--o);color:var(--n);font:800 20px/1.3 Outfit,system-ui,sans-serif;padding:19px 36px;border-radius:14px;text-decoration:none;transition:background-color .2s}
 .eb .btn:hover{background:#ffbd52}.eb a:focus-visible,.eb summary:focus-visible{outline:3px solid #3f8cff;outline-offset:3px}
@@ -236,7 +237,7 @@ body{margin:0}html{scroll-behavior:smooth}
 @media(max-width:960px){.eb .wa-g{columns:2}}
 @media(max-width:700px){.eb .sn{right:8px;opacity:.24}.eb .wa-g{columns:auto;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 14px;align-items:flex-start}.eb .wa-k{flex:0 0 84%;scroll-snap-align:center;margin:0}.eb .tl:before,.eb .tl .isi{left:12px}.eb .fh{margin-left:0;text-align:left;padding:12px 22px}.eb .bln,.eb .bln:nth-child(even){width:100%;margin-left:0;padding:0 0 0 42px}.eb .bln+.bln{margin-top:18px}.eb .bln:before,.eb .bln:nth-child(even):before{left:0;right:auto}.eb .tl.gerak .bln:not(.on) .kd{transform:translateX(24px)}}
 @media(max-width:700px){.eb .lt-d{display:none}.eb .lt-m{display:block;opacity:.24}}
-@media(max-width:560px){.eb .hero{background:var(--n)}.eb #bcl-payment-form{margin:0 -26px}.eb .masalah{grid-template-columns:1fr}.eb .kad{grid-template-columns:1fr}.eb .portal{grid-template-columns:1fr}.eb .portal nav span:nth-of-type(n+3){display:none}.eb .btn{display:block;text-align:center}.eb th,.eb td{padding:16px}.eb th{font-size:22px}.eb .papan{grid-template-columns:1fr}.eb .hasil{gap:28px 16px}}
+@media(max-width:560px){.eb .hero{background:var(--n)}.eb .poster{max-width:330px}.eb #bcl-payment-form{margin:0 -26px}.eb .masalah{grid-template-columns:1fr}.eb .kad{grid-template-columns:1fr}.eb .portal{grid-template-columns:1fr}.eb .portal nav span:nth-of-type(n+3){display:none}.eb .btn{display:block;text-align:center}.eb th,.eb td{padding:16px}.eb th{font-size:22px}.eb .papan{grid-template-columns:1fr}.eb .hasil{gap:28px 16px}}
 @media(prefers-reduced-motion:reduce){.eb .suara i{animation:none}html{scroll-behavior:auto}}
 """
 
@@ -245,8 +246,7 @@ body = f"""
 <h1>Add<i>Maths</i><br><span class="sk">Start Now</span></h1>
 <p class="sub"><b>Anak anda susah nak faham AddMaths?</b> Kelas live online ini mula semula dari asas, dengan guru yang boleh ditanya terus dan latihan yang konsisten hingga SPM.</p>
 <a class="btn" href="#daftar">Daftarkan anak saya</a><p class="kecil">Hanya <b>RM35 sebulan</b></p></div>
-<div class="skrin"><span class="lv">LIVE</span><div class="papan"><div><h3>Fungsi</h3><ul><li>Domain</li><li>Julat</li><li>Graf fungsi</li><li>Contoh soalan</li></ul></div>{graf}</div>
-<div class="suara"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Anak boleh bertanya secara voice</div></div></div>
+<img class="poster" src="aset/poster-hero.webp" alt="Poster Kelas Online AddMaths, RM35 sebulan. Pelajar memegang buku modul Matematik Tambahan." width="999" height="1300" fetchpriority="high"></div>
 {kad([('live','Live Online Class','Minimum 3 jam seminggu.'),('main','Rakaman Full HD','Anak ulang kaji bila-bila masa.'),('group','Group Study WhatsApp','Anak boleh bertanya di luar waktu kelas.')],'tiga')}
 </div></section>
 
