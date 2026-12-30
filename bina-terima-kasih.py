@@ -40,3 +40,22 @@ table{{border-collapse:collapse;width:100%;font-size:17px}}th,td{{text-align:lef
 </ol><p class="akhir">Jumpa dalam kelas,<br><span>AddMaths – Start Now</span></p></main></body></html>
 '''
 out = Path(__file__).with_name('terima-kasih.html'); out.write_text(html, encoding='utf8', newline='\n'); print(out, len(html))
+
+# Versi untuk Custom HTML BCL (mini site): CSS berskop pada .tk, gambar melalui jsDelivr
+import re
+SHA = '6f7af45c68bf276d35e9c577e71b1ab56c524359'
+css = re.search(r'<style>(.*?)</style>', html, re.S)[1].strip()
+badan = re.search(r'<body>(.*)</body>', html, re.S)[1].replace('src="aset/', f'src="https://cdn.jsdelivr.net/gh/tuanpakya/addmaths-start-now@{SHA}/aset/')
+def skop(c):
+    out = []
+    for blok in re.findall(r'@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}|@media[^{]+\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}|[^{}@]+\{[^{}]*\}', c):
+        if blok.startswith('@keyframes'): out.append(blok); continue
+        if blok.startswith('@media'):
+            kepala, isi = blok.split('{', 1); out.append(kepala + '{' + skop(isi[:-1]) + '}'); continue
+        sel, isi = blok.split('{', 1)
+        sel = ','.join('.tk' if x.strip() == 'body' else '.tk ' + x.strip() for x in sel.split(','))
+        out.append(sel + '{' + isi)
+    return ''.join(out)
+bcl = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Outfit:wght@700;800&family=Quicksand:wght@500;600;700&display=swap">\n<style>'
+  + skop(css) + '.tk{text-align:left}</style>\n<div class="tk">' + badan.strip() + '</div>\n')
+o2 = Path(__file__).with_name('terima-kasih-bcl.html'); o2.write_text(bcl, encoding='utf8', newline='\n'); print(o2, len(bcl))
