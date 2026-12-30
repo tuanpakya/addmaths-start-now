@@ -104,7 +104,7 @@ hero_latar = hidupkan(hero_latar)
 # TESTIMONI: semua di bawah ialah CONTOH rekaan untuk susun atur, bukan pelajar sebenar.
 # Ganti dengan mesej sebenar (dengan izin pengirim), kemudian tukar True kepada False pada baris itu.
 # Untuk guna screenshot sebenar: isi GAMBAR, contoh {'Aina Sofea': 'aset/testi-01.webp'}.
-# Selagi ada satu True, label DRAF kekal dan bina-live.py enggan membina versi live.
+# Selagi ada satu True, label Contoh dan nota DRAF tersembunyi kekal, dan bina-live.py enggan membina versi live.
 GAMBAR = {}
 testi = [  # nama, siapa, mesej, balasan, masa, contoh?
  ('Puan Rohana', 'Ibu pelajar', ['Assalamualaikum cikgu. Buku modul dah sampai petang tadi', 'Kemas, anak saya terus buka bab 1'], 'Waalaikumussalam puan. Terima kasih maklumkan', '6:02 PM', True),
@@ -125,7 +125,7 @@ def kad_testi(n, siapa, msj, balas, masa, contoh):
     if n in GAMBAR: return f'<li class="wa-k">{tag}<img src="{GAMBAR[n]}" alt="Testimoni WhatsApp daripada {e(n)}" loading="lazy"></li>'
     b = ''.join(f'<p>{e(m)}<small>{masa}</small></p>' for m in msj) + (f'<p class="b">{e(balas)}<small>{masa}</small></p>' if balas else '')
     return f'<li class="wa-k">{tag}<div class="wa-h"><span aria-hidden="true">{e(n.replace("Puan ", "").replace("Encik ", "").replace("Mrs ", "")[0])}</span><div><h3>{e(n)}</h3><small>{siapa}</small></div></div><div class="wa-b">{b}</div></li>'
-testi_html = ('<p class="slot dr"><b>DRAF:</b> 12 testimoni ini contoh sahaja. Ganti dengan testimoni sebenar sebelum live.</p>' if ada_contoh else '') + '<ul class="wa-g" tabindex="0" aria-label="Testimoni WhatsApp">' + ''.join(kad_testi(*t) for t in testi) + '</ul>'
+testi_html = ('<!-- DRAF: testimoni masih contoh. Nota ini tidak kelihatan pada page, tetapi menahan bina-live.py. -->' if ada_contoh else '') + '<ul class="wa-g" tabindex="0" aria-label="Testimoni WhatsApp">' + ''.join(kad_testi(*t) for t in testi) + '</ul>'
 
 faq = [
  ('Bagaimana kaedah pengajaran dilaksanakan?', ['Kelas Live dengan komunikasi suara 2 hala. Pelajar boleh bertanya secara voice.', 'Pertanyaan dan perbincangan di luar waktu kelas melalui Group WhatsApp Pelajar.', 'Rakaman Full HD 1080p bagi setiap Kelas Live dimasukkan ke dalam Learning Portal selepas kelas. Boleh ulang tonton tanpa had, dan disimpan hingga tamat SPM 2027.']),
