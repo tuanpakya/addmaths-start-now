@@ -167,6 +167,10 @@ body{margin:0}html{scroll-behavior:smooth}
 .eb .lt text{fill:#b9d2fa;stroke:none;font-family:Cambria,"Times New Roman",serif;font-style:italic}.eb .lt .ox{stroke:var(--o)}.eb .lt .od{fill:var(--o);stroke:none}.eb .lt .pk{stroke-width:1.3}.eb .lt .kt{stroke:#6f95d6;stroke-width:1;opacity:.42}.eb .lt .kp{stroke:none}
 .eb .hero{background:radial-gradient(circle at 88% 12%,rgb(255 165 20/.24),transparent 44%)}
 .eb .poster{display:block;width:100%;max-width:480px;height:auto;margin:0 auto;filter:drop-shadow(0 18px 30px rgb(0 0 0/.38))}
+.eb .mok{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3vw,40px);list-style:none;margin:0;padding:0}.eb .mok-g{background:#d5e0f3;border-radius:24px;padding:clamp(20px,3vw,40px);margin-bottom:22px}.eb .mok img{display:block;width:100%;height:auto;filter:drop-shadow(0 16px 18px rgb(6 26 61/.26))}.eb .mok p{margin-top:6px}
+@media(prefers-reduced-motion:no-preference){.eb .mok img{animation:eb-apung 6s ease-in-out infinite}.eb .mok li+li img{animation-delay:-3s}}
+@keyframes eb-apung{50%{transform:translateY(-10px)}}
+@media(max-width:700px){.eb .mok{grid-template-columns:1fr;gap:34px}}
 .eb .sub{font-size:20px;max-width:31em;margin-bottom:28px}
 .eb .btn{display:inline-block;background:var(--o);color:var(--n);font:800 20px/1.3 Outfit,system-ui,sans-serif;padding:19px 36px;border-radius:14px;text-decoration:none;transition:background-color .2s}
 .eb .btn:hover{background:#ffbd52}.eb a:focus-visible,.eb summary:focus-visible{outline:3px solid #3f8cff;outline-offset:3px}
@@ -259,8 +263,9 @@ body = f"""
 {kad([('sasar','Asas kuat','Faham dari akar umbi.'),('naik','Kuasai konsep','Kupasan mendalam setiap topik.'),('senarai','Latih dan kuasai','Soalan pelbagai aras selepas setiap bab.'),('piala','Bersiap SPM','Mahir jawab soalan peperiksaan.')],'hasil')}
 </div></section>
 
-<section class="cerah"><div class="w dua"><div><h2>Kelas live online <span class="or"><span style="white-space:nowrap">3 – 4½ jam</span> seminggu</span></h2><p class="nota" style="font-size:19px">Anak belajar dari rumah, dengan guru yang membimbing.</p></div>
-{kad([('live','Kelas interaktif secara live','Anak boleh bertanya terus semasa kelas.'),('main','Rakaman disediakan','Anak boleh ulang tonton sehingga benar-benar faham.')],'senarai')}</div></section>
+<section class="cerah"><div class="w"><div class="hd"><h2>Kelas live online <span class="or"><span style="white-space:nowrap">3 – 4½ jam</span> seminggu</span></h2><p>Anak belajar dari rumah, dengan guru yang membimbing.</p></div>
+<ul class="mok"><li><div class="mok-g"><img src="aset/mock-live.webp" alt="Laptop memaparkan kelas AddMaths secara live dengan guru dan pelajar" width="1000" height="703" loading="lazy"></div><h3>Kelas interaktif secara live</h3><p>Anak boleh bertanya terus semasa kelas.</p></li>
+<li><div class="mok-g"><img src="aset/mock-rakaman.webp" alt="Tablet dan telefon memaparkan rakaman kelas mengikut bab" width="1000" height="704" loading="lazy"></div><h3>Rakaman disediakan</h3><p>Anak boleh ulang tonton sehingga benar-benar faham.</p></li></ul></div></section>
 
 <section><div class="w dua"><div class="chat"><small>Contoh perbualan</small><p>Cikgu, kenapa domain tak boleh ambil x = 2 dalam soalan ni?</p><p class="b">Cuba ganti x = 2 pada penyebut. Apa jadi?</p><p>Jadi kosong. Patutlah tak tertakrif!</p></div>
 <div><h2>Group study melalui <span class="or">WhatsApp</span></h2><p class="nota" style="font-size:19px">Anak tersangkut waktu buat latihan di rumah? Dia boleh terus bertanya dalam group, walaupun di luar waktu kelas.</p></div></div></section>
