@@ -125,6 +125,30 @@ def kad_testi(n, siapa, msj, balas, masa, contoh):
     if n in GAMBAR: return f'<li class="wa-k">{tag}<img src="{GAMBAR[n]}" alt="Testimoni WhatsApp daripada {e(n)}" loading="lazy"></li>'
     b = ''.join(f'<p>{e(m)}<small>{masa}</small></p>' for m in msj) + (f'<p class="b">{e(balas)}<small>{masa}</small></p>' if balas else '')
     return f'<li class="wa-k">{tag}<div class="wa-h"><span aria-hidden="true">{e(n.replace("Puan ", "").replace("Encik ", "").replace("Mrs ", "")[0])}</span><div><h3>{e(n)}</h3><small>{siapa}</small></div></div><div class="wa-b">{b}</div></li>'
+# ---- CIKGU: edit di sini. Semua butiran di bawah ialah CONTOH.
+# Bila sudah diganti dengan maklumat sebenar, tukar 'contoh' kepada False (tag dan sekatan live hilang).
+cikgu = {
+  'contoh': True,
+  'nama': 'Cikgu Fahmi',
+  'jawatan': 'Guru Matematik Tambahan',
+  'angka': [('14 tahun', 'mengajar AddMaths'), ('2,000+', 'pelajar dibimbing')],
+  'cerita': [
+    '<b>Masa Tingkatan 4, saya sendiri gagal AddMaths.</b> Bukan sebab malas. Saya tertinggal bab Fungsi, malu nak bertanya, dan lepas tu semua bab rasa macam bahasa asing.',
+    'Seorang guru suruh saya berhenti kejar silibus dan mula semula dari bab pertama. Perlahan-lahan, soalan yang dulu saya langkau mula masuk akal.',
+    'Sebab itu saya jadi guru. Bila anak anda kata "saya tak faham", saya tahu perasaan itu, dan saya tahu dari mana dia perlu mula.'],
+  'sejarah': [
+    ('2012', 'Ijazah Sarjana Muda Pendidikan (Matematik)', 'Mula mengajar AddMaths di sekolah menengah.'),
+    ('2017', 'Sarjana Pendidikan (Matematik)', 'Mengkaji cara membantu pelajar yang lemah asas.'),
+    ('2020', 'Mula mengajar secara online', 'Kelas live untuk pelajar dari seluruh Malaysia.'),
+    ('2026', 'AddMaths – Start Now', 'Program yang bermula semula dari Bab 1.')],
+}
+cikgu_html = (('<!-- DRAF: maklumat cikgu masih contoh. -->' if cikgu['contoh'] else '')
+  + '<section class="n2"><div class="w dua cikgu"><div class="ck-g"><img src="aset/cikgu-fahmi.webp" alt="' + cikgu['nama'] + ', ' + cikgu['jawatan'] + '" width="891" height="1200" loading="lazy"></div><div>'
+  + '<h2>Kenali <span class="or">' + cikgu['nama'] + '</span></h2><p class="ck-j">' + cikgu['jawatan'] + (' <span class="ck-t">Contoh</span>' if cikgu['contoh'] else '') + '</p>'
+  + '<div class="ck-c">' + ''.join(f'<p>{p}</p>' for p in cikgu['cerita']) + '</div>'
+  + '<dl class="ck-a">' + ''.join(f'<div><dt>{b}</dt><dd>{a}</dd></div>' for a, b in cikgu['angka']) + '</dl></div>'
+  + '<ol class="ck-s">' + ''.join(f'<li><b>{t}</b><h3>{h}</h3><p>{p}</p></li>' for t, h, p in cikgu['sejarah']) + '</ol></div></section>')
+
 testi_html = ('<!-- DRAF: testimoni masih contoh. Nota ini tidak kelihatan pada page, tetapi menahan bina-live.py. -->' if ada_contoh else '') + '<ul class="wa-g" tabindex="0" aria-label="Testimoni WhatsApp">' + ''.join(kad_testi(*t) for t in testi) + '</ul>'
 
 faq = [
@@ -171,6 +195,11 @@ body{margin:0}html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:no-preference){.eb .mok img{animation:eb-apung 6s ease-in-out infinite}.eb .mok li+li img{animation-delay:-3s}}
 @keyframes eb-apung{50%{transform:translateY(-10px)}}
 @media(max-width:700px){.eb .mok{grid-template-columns:1fr;gap:34px}}
+.eb .ck-g{align-self:stretch;display:flex;align-items:flex-end;justify-content:center;background:var(--o);border-radius:28px;padding:36px 20px 0;overflow:hidden}.eb .ck-g img{display:block;width:100%;max-width:440px;height:auto}
+.eb .ck-j{font-size:19px;margin-top:8px}.eb .ck-t{display:inline-block;background:var(--o);color:var(--n);font-weight:700;font-size:13px;border-radius:6px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.eb .ck-c{margin-top:22px;display:grid;gap:14px;font-size:18px}.eb .ck-a{display:flex;flex-wrap:wrap;gap:18px 44px;margin:28px 0 0}.eb .ck-a div{display:flex;flex-direction:column-reverse}.eb .ck-a dd{margin:0;color:var(--o);font:800 38px/1.1 Outfit,sans-serif}.eb .ck-a dt{color:var(--s);font-size:17px;margin-top:4px}
+.eb .ck-s{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.eb .ck-s li{border-top:3px solid var(--o);padding-top:16px}.eb .ck-s b{color:var(--o);font:800 22px Outfit,sans-serif}.eb .ck-s h3{font-size:19px;margin-top:4px}.eb .ck-s p{font-size:16px;margin-top:6px}
+@media(max-width:860px){.eb .ck-s{grid-template-columns:1fr 1fr}}@media(max-width:560px){.eb .ck-s{grid-template-columns:1fr}.eb .ck-g{padding-top:24px}.eb .ck-g img{max-width:300px}}
 .eb .sub{font-size:20px;max-width:31em;margin-bottom:28px}
 .eb .btn{display:inline-block;background:var(--o);color:var(--n);font:800 20px/1.3 Outfit,system-ui,sans-serif;padding:19px 36px;border-radius:14px;text-decoration:none;transition:background-color .2s}
 .eb .btn:hover{background:#ffbd52}.eb a:focus-visible,.eb summary:focus-visible{outline:3px solid #3f8cff;outline-offset:3px}
@@ -266,6 +295,8 @@ body = f"""
 <section class="cerah"><div class="w"><div class="hd"><h2>Kelas live online <span class="or"><span style="white-space:nowrap">3 – 4½ jam</span> seminggu</span></h2><p>Anak belajar dari rumah, dengan guru yang membimbing.</p></div>
 <ul class="mok"><li><div class="mok-g"><img src="aset/mock-live.webp" alt="Laptop memaparkan kelas AddMaths secara live dengan guru dan pelajar" width="1000" height="703" loading="lazy"></div><h3>Kelas interaktif secara live</h3><p>Anak boleh bertanya terus semasa kelas.</p></li>
 <li><div class="mok-g"><img src="aset/mock-rakaman.webp" alt="Tablet dan telefon memaparkan rakaman kelas mengikut bab" width="1000" height="704" loading="lazy"></div><h3>Rakaman disediakan</h3><p>Anak boleh ulang tonton sehingga benar-benar faham.</p></li></ul></div></section>
+
+{cikgu_html}
 
 <section><div class="w dua"><div class="chat"><small>Contoh perbualan</small><p>Cikgu, kenapa domain tak boleh ambil x = 2 dalam soalan ni?</p><p class="b">Cuba ganti x = 2 pada penyebut. Apa jadi?</p><p>Jadi kosong. Patutlah tak tertakrif!</p></div>
 <div><h2>Group study melalui <span class="or">WhatsApp</span></h2><p class="nota" style="font-size:19px">Anak tersangkut waktu buat latihan di rumah? Dia boleh terus bertanya dalam group, walaupun di luar waktu kelas.</p></div></div></section>
