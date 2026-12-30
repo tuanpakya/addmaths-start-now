@@ -149,6 +149,33 @@ cikgu_html = (('<!-- DRAF: maklumat cikgu masih contoh. -->' if cikgu['contoh'] 
   + '<dl class="ck-a">' + ''.join(f'<div><dt>{b}</dt><dd>{a}</dd></div>' for a, b in cikgu['angka']) + '</dl></div>'
   + '<ol class="ck-s">' + ''.join(f'<li><b>{t}</b><h3>{h}</h3><p>{p}</p></li>' for t, h, p in cikgu['sejarah']) + '</ol></div></section>')
 
+# ---- STIKER: (fail dalam aset/, keterangan, bentuk). l = landskap, k = petak, p = portrait
+stiker = [
+  [('cikgu-mengajar','Cikgu Fahmi mengajar Fungsi Kuadratik di hadapan kelas','l'),('st-selfie1','Pelajar selfie dengan buku modul','p'),('cikgu-ramai','Cikgu Fahmi bergambar dengan pelajar yang mengangkat buku modul','l')],
+  [('st-study1','Pelajar belajar di rumah dengan buku modul','k'),('st-study2','Tiga pelajar belajar bersama di perpustakaan','l'),('st-selfie2','Tiga kawan selfie dengan buku modul','k')],
+  [('st-selfie3','Cikgu Fahmi selfie dengan pelajar','p'),('st-bimbing','Cikgu Fahmi membimbing pelajar di meja','l'),('st-study3','Pelajar belajar bersama ibu di rumah','p'),('st-buku','Pelajar mengangkat buku modul membentuk bulatan','k')]]
+# ---- KERATAN AKHBAR: nama akhbar dan berita ini rekaan. Ganti dengan keratan sebenar.
+akhbar = {
+  'contoh': True, 'nama': 'Berita Mingguan', 'ruang': 'Pendidikan',
+  'tajuk': 'Cikgu Fahmi \u2018terror\u2019 AddMaths, bimbing lebih 2,000 pelajar',
+  'isi': ['Pernah gagal AddMaths semasa Tingkatan 4, Cikgu Fahmi kini membimbing pelajar yang melalui masalah sama.',
+          'Kaedahnya mudah: mula semula dari bab pertama, faham konsep, kemudian latih soalan sedikit demi sedikit.',
+          '\u201cPelajar bukan tak pandai. Mereka cuma perlukan masa dan tempat untuk bertanya,\u201d katanya.'],
+  'kapsyen': 'Cikgu Fahmi mengajar topik Fungsi Kuadratik.'}
+detik_html = ('<!-- DRAF: gambar pelajar dan keratan akhbar masih contoh. -->' if akhbar['contoh'] else '') + (
+  '<section class="n2 detik"><div class="w"><div class="hd"><h2>Bersama <span class="or">Cikgu Fahmi</span></h2><p>Dalam kelas, di rumah dan selepas seminar.' + (' <span class="ck-t">Gambar contoh</span>' if akhbar['contoh'] else '') + '</p></div>'
+  + '<div class="stk">' + ''.join('<div class="stk-b">' + ''.join(f'<img class="s-{b}" src="aset/{n}.webp" alt="{a}" loading="lazy">' for n, a, b in baris) + '</div>' for baris in stiker) + '</div>'
+  + '<article class="akh"><header><span>' + akhbar['ruang'] + '</span><strong>' + akhbar['nama'] + '</strong><span>' + ('Contoh keratan' if akhbar['contoh'] else '') + '</span></header>'
+  + '<h3>' + akhbar['tajuk'] + '</h3><div class="akh-i"><figure><img src="aset/cikgu-mengajar.webp" alt="" loading="lazy"><figcaption>' + akhbar['kapsyen'] + '</figcaption></figure><div>' + ''.join(f'<p>{p}</p>' for p in akhbar['isi']) + '</div></div></article></div></section>')
+
+# ---- NILAI RM35: (mockup, tajuk, penerangan)
+nilai = [('mock-live','Kelas live','3 – 4½ jam seminggu, anak boleh terus bertanya.'),
+  ('mock-rakaman','Rakaman Full HD','Ulang tonton tanpa had sehingga SPM 2027.'),
+  ('mock-buku','Buku modul hardcopy','Buku bercetak, dihantar ke rumah.'),
+  ('mock-group','Group study WhatsApp','Tempat anak bertanya di luar waktu kelas.'),
+  ('mock-portal','Akses Learning Portal','Jadual, Zoom, latihan dan rakaman di satu tempat.')]
+nilai_html = '<ul class="nl">' + ''.join(f'<li><div class="mok-g"><img src="aset/{n}.webp" alt="" loading="lazy"></div><h3>{t}</h3><p>{p}</p></li>' for n, t, p in nilai) + '</ul>'
+
 testi_html = ('<!-- DRAF: testimoni masih contoh. Nota ini tidak kelihatan pada page, tetapi menahan bina-live.py. -->' if ada_contoh else '') + '<ul class="wa-g" tabindex="0" aria-label="Testimoni WhatsApp">' + ''.join(kad_testi(*t) for t in testi) + '</ul>'
 
 faq = [
@@ -200,6 +227,16 @@ body{margin:0}html{scroll-behavior:smooth}
 .eb .ck-c{margin-top:22px;display:grid;gap:14px;font-size:18px}.eb .ck-a{display:flex;flex-wrap:wrap;gap:18px 44px;margin:28px 0 0}.eb .ck-a div{display:flex;flex-direction:column-reverse}.eb .ck-a dd{margin:0;color:var(--o);font:800 38px/1.1 Outfit,sans-serif}.eb .ck-a dt{color:var(--s);font-size:17px;margin-top:4px}
 .eb .ck-s{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.eb .ck-s li{border-top:3px solid var(--o);padding-top:16px}.eb .ck-s b{color:var(--o);font:800 22px Outfit,sans-serif}.eb .ck-s h3{font-size:19px;margin-top:4px}.eb .ck-s p{font-size:16px;margin-top:6px}
 @media(max-width:860px){.eb .ck-s{grid-template-columns:1fr 1fr}}@media(max-width:560px){.eb .ck-s{grid-template-columns:1fr}.eb .ck-g{padding-top:24px}.eb .ck-g img{max-width:300px}}
+.eb .detik{padding-top:0;overflow:hidden}.eb .stk-b{display:flex;justify-content:center}.eb .stk-b+.stk-b{margin-top:-26px}
+.eb .stk img{display:block;height:clamp(200px,24vw,300px);object-fit:cover;border:9px solid #fff;border-radius:20px;box-shadow:0 10px 22px rgb(3 14 36/.45);position:relative;transition:transform .25s ease-out}.eb .s-l{aspect-ratio:3/2}.eb .s-k{aspect-ratio:1}.eb .s-p{aspect-ratio:4/5}
+.eb .stk img+img{margin-left:-18px}.eb .stk img:nth-child(odd){transform:rotate(-3.5deg)}.eb .stk img:nth-child(even){transform:rotate(3deg) translateY(10px);z-index:1}.eb .stk-b:nth-child(2) img:nth-child(odd){transform:rotate(4deg)}.eb .stk-b:nth-child(2) img:nth-child(even){transform:rotate(-2.5deg)}.eb .stk img:hover{transform:rotate(0) scale(1.06);z-index:3}
+.eb .akh{max-width:880px;margin:72px auto 0;background:#f4eddc;color:#1c1a16;padding:30px clamp(20px,4vw,46px) 48px;transform:rotate(-1.4deg);filter:drop-shadow(0 16px 24px rgb(3 14 36/.5));clip-path:polygon(0 1%,9% 0,22% 1%,37% 0,52% 1.2%,68% 0,84% 1%,100% 0,99.4% 24%,100% 49%,99.2% 76%,100% 98%,88% 100%,73% 98.6%,58% 100%,41% 98.8%,26% 100%,12% 98.7%,0 100%,.7% 71%,0 46%,.6% 22%)}
+.eb .akh header{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:14px;border-bottom:4px double #1c1a16;padding-bottom:10px;font-size:15px;font-weight:700}.eb .akh header span:last-child{text-align:right;color:#a83200}.eb .akh strong{font:900 clamp(27px,4.600vw,48px)/1 Georgia,serif}
+.eb .akh h3{font:700 clamp(27px,3.800vw,42px)/1.12 Georgia,serif;margin:20px 0 18px;color:#1c1a16}.eb .akh-i{display:grid;grid-template-columns:1.1fr 1fr;gap:26px}.eb .akh figure{margin:0}.eb .akh figure img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;filter:grayscale(1) contrast(1.08)}.eb .akh figcaption{font-size:14px;margin-top:7px;color:#4d483d}.eb .akh p{font:400 17px/1.5 Georgia,serif;color:#1c1a16}.eb .akh p+p{margin-top:10px}
+@media(max-width:700px){.eb .stk{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:dense;gap:6px}.eb .stk-b{display:contents}.eb .stk img{width:100%;height:auto;border-width:6px;border-radius:15px}.eb .stk img+img{margin-left:0}.eb .stk .s-l{grid-column:span 2}.eb .stk .s-p{aspect-ratio:1}.eb .akh{margin-top:48px}.eb .akh-i{grid-template-columns:1fr}.eb .akh header{grid-template-columns:1fr 1fr}.eb .akh strong{grid-column:1/-1;grid-row:1;text-align:center;font-size:34px}}
+.eb #daftar{scroll-margin-top:20px}.eb .pkj{text-align:center}.eb .pkj img{display:block;width:100%;max-width:900px;height:auto;margin:26px auto 34px;filter:drop-shadow(0 18px 26px rgb(3 14 36/.45))}
+.eb .nl{list-style:none;margin:0 0 56px;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:30px 26px;text-align:left}.eb .nl li{grid-column:span 2}.eb .nl li:nth-child(n+4){grid-column:span 3}.eb .nl .mok-g{padding:22px;margin-bottom:16px;border-radius:20px}.eb .nl .mok-g img{width:100%;height:clamp(170px,17vw,230px);object-fit:contain;margin:0;max-width:none;filter:drop-shadow(0 12px 14px rgb(6 26 61/.26))}.eb .nl p{margin-top:4px;font-size:17px}
+@media(max-width:700px){.eb .nl{grid-template-columns:1fr;gap:28px}.eb .nl li,.eb .nl li:nth-child(n+4){grid-column:auto}.eb .nl .mok-g img{height:200px}}
 .eb .sub{font-size:20px;max-width:31em;margin-bottom:28px}
 .eb .btn{display:inline-block;background:var(--o);color:var(--n);font:800 20px/1.3 Outfit,system-ui,sans-serif;padding:19px 36px;border-radius:14px;text-decoration:none;transition:background-color .2s}
 .eb .btn:hover{background:#ffbd52}.eb a:focus-visible,.eb summary:focus-visible{outline:3px solid #3f8cff;outline-offset:3px}
@@ -297,6 +334,7 @@ body = f"""
 <li><div class="mok-g"><img src="aset/mock-rakaman.webp" alt="Tablet dan telefon memaparkan rakaman kelas mengikut bab" width="1000" height="704" loading="lazy"></div><h3>Rakaman disediakan</h3><p>Anak boleh ulang tonton sehingga benar-benar faham.</p></li></ul></div></section>
 
 {cikgu_html}
+{detik_html}
 
 <section><div class="w dua"><div class="chat"><small>Contoh perbualan</small><p>Cikgu, kenapa domain tak boleh ambil x = 2 dalam soalan ni?</p><p class="b">Cuba ganti x = 2 pada penyebut. Apa jadi?</p><p>Jadi kosong. Patutlah tak tertakrif!</p></div>
 <div><h2>Group study melalui <span class="or">WhatsApp</span></h2><p class="nota" style="font-size:19px">Anak tersangkut waktu buat latihan di rumah? Dia boleh terus bertanya dalam group, walaupun di luar waktu kelas.</p></div></div></section>
@@ -321,8 +359,8 @@ body = f"""
 
 <section><div class="w"><div class="hd"><h2>Apa kata <span class="or"><span style="white-space:nowrap">ibu bapa</span> dan pelajar</span></h2></div>{testi_html}{btn()}</div></section>
 
-<section class="n2" id="daftar"><div class="harga"><h2>Daftarkan anak anda</h2><p style="font-size:19px;margin-top:10px">Bagi anak anda peluang mula semula AddMaths dengan asas dan kaedah yang betul.</p><p class="rm">RM35</p><p><b style="color:inherit">untuk sebulan.</b> Tiada potongan automatik. Nak sambung bulan depan, buka semula page ini dan bayar lagi.</p>
-<ul><li>Kelas live 3 – 4½ jam seminggu</li><li>Rakaman Full HD, ulang tonton tanpa had</li><li>Buku modul hardcopy dihantar ke rumah</li><li>Group study WhatsApp</li><li>Akses Learning Portal</li></ul><p style="margin-bottom:18px"><b style="color:inherit">Tempat terhad.</b></p>{borang}</div></section>
+<section class="n2"><div class="w pkj"><h2>Semua ini <span class="or">untuk RM35 sebulan</span></h2><img src="aset/pakej.webp" alt="Pakej AddMaths – Start Now: buku modul, kelas live, rakaman, Kelas Asas Bab, Kelas Utama dan Kelas Tutorial" width="1400" height="928" loading="lazy">{nilai_html}</div><div class="harga" id="daftar"><h2>Daftarkan anak anda</h2><p style="font-size:19px;margin-top:10px">Bagi anak anda peluang mula semula AddMaths dengan asas dan kaedah yang betul.</p><p class="rm">RM35</p><p><b style="color:inherit">untuk sebulan.</b> Tiada potongan automatik. Nak sambung bulan depan, buka semula page ini dan bayar lagi.</p>
+<ul><li><b>Kelas Asas Bab</b>, baiki asas sebelum masuk bab baru</li><li><b>Kelas Utama</b>, kupasan mendalam setiap topik</li><li><b>Kelas Tutorial</b>, latihan pelbagai aras selepas setiap bab</li><li>Kelas live 3 – 4½ jam seminggu</li><li>Rakaman Full HD, ulang tonton tanpa had</li><li>Buku modul hardcopy dihantar ke rumah</li><li>Group study WhatsApp</li><li>Akses Learning Portal</li></ul><p style="margin-bottom:18px"><b style="color:inherit">Tempat terhad.</b></p>{borang}</div></section>
 
 <section class="cerah"><div class="w faq"><div class="hd"><h2>Soalan lazim</h2></div>{faq_html}
 <div class="beli"><h3 style="margin-bottom:18px">Anda masih ada soalan?</h3><a class="btn wa" href="{WA}">Tanya di WhatsApp</a></div></div></section>
