@@ -1,0 +1,294 @@
+{
+ "name": "AddMaths Start Now - Follow Up Ibu Bapa",
+ "trigger_type": "transaction_success",
+ "trigger_conditions": {
+  "source_type": "payment_form",
+  "form_ids": [
+   "28322"
+  ],
+  "form_type": "payment_form"
+ },
+ "workflow_json": {
+  "nodes": [
+   {
+    "id": "trigger-1",
+    "type": "trigger",
+    "label": "Payment Successful",
+    "data": {
+     "trigger_type": "transaction_success",
+     "label": "Payment Successful",
+     "id": "trigger-1",
+     "trigger_conditions": {
+      "source_type": "payment_form",
+      "form_ids": [
+       "28322"
+      ],
+      "form_type": "payment_form"
+     },
+     "form_id": [
+      "28322"
+     ],
+     "form_type": "payment_form",
+     "specific_form": [
+      "28322"
+     ]
+    },
+    "x": 44,
+    "y": 270
+   },
+   {
+    "id": "delay-1798642628862",
+    "type": "delay",
+    "label": "Delay 5 minutes",
+    "data": {
+     "delay_type": "period",
+     "delay": 5,
+     "unit": "minutes",
+     "delay_until_datetime": null
+    },
+    "x": 384,
+    "y": 120
+   },
+   {
+    "id": "action-1798642628863",
+    "type": "action",
+    "label": "Email 1 (Hari 0): Terima kasih dan alamat",
+    "data": {
+     "action_type": "send_email",
+     "email_to": "{email}",
+     "email_subject": "Bayaran diterima. Satu lagi langkah untuk anak anda",
+     "email_body": "<div style=\"font-size:18px;line-height:1.6;color:#1c1c1c\"><p style=\"margin:0 0 18px\">Hi {name},</p><p style=\"margin:0 0 18px\">Terima kasih. Bayaran untuk Kelas Online AddMaths – Start Now sudah kami terima.</p><p style=\"margin:0 0 18px\">Sekarang kami perlukan butiran ini:</p><p style=\"margin:0 0 18px\">1. Nama anak dan sekolah<br>2. Nombor WhatsApp anak, untuk masuk group study<br>3. Alamat pos, untuk hantar buku modul</p><p style=\"margin:0 0 18px\">Mesejnya sudah siap ditulis. Tekan butang, isi butiran dan hantar.</p><p style=\"margin:26px 0\"><a href=\"https://wa.me/601154272790?text=Salam%2C%20saya%20dah%20bayar%20Kelas%20Online%20AddMaths%20%E2%80%93%20Start%20Now.%0A%0ANama%20ibu/bapa%3A%0ANama%20anak%3A%0ASekolah%3A%0ANo.%20WhatsApp%20anak%3A%0AAlamat%20pos%20buku%20modul%3A\" style=\"background:#c44100;color:#ffffff;padding:14px 26px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block\">HANTAR BUTIRAN ANAK</a></p><p style=\"margin:0 0 18px\">Sudah pernah hantar? Abaikan bahagian ini.</p><p style=\"margin:0 0 18px\">AddMaths – Start Now</p></div>"
+    },
+    "x": 724,
+    "y": 120
+   },
+   {
+    "id": "delay-1798642628864",
+    "type": "delay",
+    "label": "Delay 1 days",
+    "data": {
+     "delay_type": "period",
+     "delay": 1,
+     "unit": "days",
+     "delay_until_datetime": null
+    },
+    "x": 1064,
+    "y": 120
+   },
+   {
+    "id": "action-1798642628865",
+    "type": "action",
+    "label": "Email 2 (Hari 1): Dah masuk group ke",
+    "data": {
+     "action_type": "send_email",
+     "email_to": "{email}",
+     "email_subject": "Anak anda dah masuk group WhatsApp?",
+     "email_body": "<div style=\"font-size:18px;line-height:1.6;color:#1c1c1c\"><p style=\"margin:0 0 18px\">Hi {name},</p><p style=\"margin:0 0 18px\">Kami nak pastikan anak anda tak tertinggal.</p><p style=\"margin:0 0 18px\">Link Zoom dan akses Learning Portal dihantar dalam group WhatsApp. Jadi anak perlu ada dalam group itu dahulu.</p><p style=\"margin:0 0 18px\">Jadual kelas:</p><p style=\"margin:0 0 18px\">Isnin, 5:00 hingga 6:30 petang<br>Selasa, 5:00 hingga 6:00 petang<br>Jumaat, 5:00 hingga 6:30 petang</p><p style=\"margin:0 0 18px\">Belum masuk group? Beritahu kami di WhatsApp.</p><p style=\"margin:26px 0\"><a href=\"https://wa.me/601154272790?text=Salam%2C%20saya%20perlukan%20bantuan%20untuk%20Kelas%20Online%20AddMaths%20%E2%80%93%20Start%20Now.%0A%0ANama%20anak%3A%0AMasalah%3A\" style=\"background:#c44100;color:#ffffff;padding:14px 26px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block\">BELUM MASUK GROUP</a></p><p style=\"margin:0 0 18px\">AddMaths – Start Now</p></div>"
+    },
+    "x": 1404,
+    "y": 120
+   },
+   {
+    "id": "delay-1798642628866",
+    "type": "delay",
+    "label": "Delay 6 days",
+    "data": {
+     "delay_type": "period",
+     "delay": 6,
+     "unit": "days",
+     "delay_until_datetime": null
+    },
+    "x": 1744,
+    "y": 120
+   },
+   {
+    "id": "action-1798642628867",
+    "type": "action",
+    "label": "Email 3 (Hari 7): Semak minggu pertama",
+    "data": {
+     "action_type": "send_email",
+     "email_to": "{email}",
+     "email_subject": "Tanya anak satu soalan ini malam ni",
+     "email_body": "<div style=\"font-size:18px;line-height:1.6;color:#1c1c1c\"><p style=\"margin:0 0 18px\">Hi {name},</p><p style=\"margin:0 0 18px\">Dah seminggu sejak anak anda mendaftar.</p><p style=\"margin:0 0 18px\">Malam ini, cuba tanya dia satu soalan: \"Bahagian mana yang masih tak faham?\"</p><p style=\"margin:0 0 18px\">Kalau dia boleh jawab, itu bagus. Dia dah tahu apa yang perlu ditanya kepada cikgu.</p><p style=\"margin:0 0 18px\">Suruh dia tulis soalan itu dalam group, atau tanya terus dalam kelas live. Kalau terlepas kelas, tonton rakaman dahulu.</p><p style=\"margin:0 0 18px\">Ada masalah dengan Zoom, rakaman atau buku? Beritahu kami.</p><p style=\"margin:26px 0\"><a href=\"https://wa.me/601154272790?text=Salam%2C%20saya%20perlukan%20bantuan%20untuk%20Kelas%20Online%20AddMaths%20%E2%80%93%20Start%20Now.%0A%0ANama%20anak%3A%0AMasalah%3A\" style=\"background:#c44100;color:#ffffff;padding:14px 26px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block\">MINTA BANTUAN</a></p><p style=\"margin:0 0 18px\">AddMaths – Start Now</p></div>"
+    },
+    "x": 2084,
+    "y": 120
+   },
+   {
+    "id": "delay-1798642628868",
+    "type": "delay",
+    "label": "Delay 19 days",
+    "data": {
+     "delay_type": "period",
+     "delay": 19,
+     "unit": "days",
+     "delay_until_datetime": null
+    },
+    "x": 2424,
+    "y": 120
+   },
+   {
+    "id": "action-1798642628869",
+    "type": "action",
+    "label": "Email 4 (Hari 26): Ingatan sambung",
+    "data": {
+     "action_type": "send_email",
+     "email_to": "{email}",
+     "email_subject": "Yuran bulan ini hampir tamat",
+     "email_body": "<div style=\"font-size:18px;line-height:1.6;color:#1c1c1c\"><p style=\"margin:0 0 18px\">Hi {name},</p><p style=\"margin:0 0 18px\">Yuran sebulan anak anda akan tamat beberapa hari lagi.</p><p style=\"margin:0 0 18px\">Kami tidak buat potongan automatik. Kalau nak anak terus belajar bulan depan, buka page dan bayar semula.</p><p style=\"margin:0 0 18px\">Isi nama anak yang sama supaya kami mudah semak.</p><p style=\"margin:26px 0\"><a href=\"https://tuanpakya.com/form/addmaths-start-now#daftar\" style=\"background:#c44100;color:#ffffff;padding:14px 26px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block\">SAMBUNG BULAN DEPAN</a></p><p style=\"margin:0 0 18px\">Dah sambung? Abaikan email ini.</p><p style=\"margin:0 0 18px\">AddMaths – Start Now</p></div>"
+    },
+    "x": 2764,
+    "y": 120
+   },
+   {
+    "id": "delay-1798642628870",
+    "type": "delay",
+    "label": "Delay 4 days",
+    "data": {
+     "delay_type": "period",
+     "delay": 4,
+     "unit": "days",
+     "delay_until_datetime": null
+    },
+    "x": 384,
+    "y": 570
+   },
+   {
+    "id": "action-1798642628871",
+    "type": "action",
+    "label": "Email 5 (Hari 30): Hari tamat",
+    "data": {
+     "action_type": "send_email",
+     "email_to": "{email}",
+     "email_subject": "Hari ini genap sebulan",
+     "email_body": "<div style=\"font-size:18px;line-height:1.6;color:#1c1c1c\"><p style=\"margin:0 0 18px\">Hi {name},</p><p style=\"margin:0 0 18px\">Hari ini genap sebulan sejak bayaran terakhir anda.</p><p style=\"margin:0 0 18px\">Kalau anak nak teruskan kelas, sambung di sini:</p><p style=\"margin:26px 0\"><a href=\"https://tuanpakya.com/form/addmaths-start-now#daftar\" style=\"background:#c44100;color:#ffffff;padding:14px 26px;border-radius:10px;text-decoration:none;font-weight:bold;display:inline-block\">SAMBUNG KELAS</a></p><p style=\"margin:0 0 18px\">Tak mahu sambung? Tak perlu buat apa-apa. Tiada potongan akan dibuat.</p><p style=\"margin:0 0 18px\">Dah sambung? Abaikan email ini.</p><p style=\"margin:0 0 18px\">Terima kasih kerana mempercayai kami untuk bantu anak anda.</p><p style=\"margin:0 0 18px\">AddMaths – Start Now</p></div>"
+    },
+    "x": 724,
+    "y": 570
+   }
+  ],
+  "connections": [
+   {
+    "from": "trigger-1",
+    "to": "delay-1798642628862",
+    "_path": {
+     "fromX": 304,
+     "fromY": 318,
+     "toX": 384,
+     "toY": 168,
+     "curveStrength": 100
+    },
+    "_deleteButton": null
+   },
+   {
+    "from": "delay-1798642628862",
+    "to": "action-1798642628863",
+    "_path": {
+     "fromX": 644,
+     "fromY": 168,
+     "toX": 724,
+     "toY": 168,
+     "curveStrength": 100
+    },
+    "_deleteButton": null
+   },
+   {
+    "from": "action-1798642628863",
+    "to": "delay-1798642628864",
+    "_path": {
+     "fromX": 984,
+     "fromY": 168,
+     "toX": 1064,
+     "toY": 168,
+     "curveStrength": 100
+    },
+    "_deleteButton": null
+   },
+   {
+    "from": "delay-1798642628864",
+    "to": "action-1798642628865",
+    "_path": {
+     "fromX": 1324,
+     "fromY": 168,
+     "toX": 1404,
+     "toY": 168,
+     "curveStrength": 100
+    },
+    "_deleteButton": null
+   },
+   {
+    "from": "action-1798642628865",
+    "to": "delay-1798642628866",
+    "_path": {
+     "fromX": 1664,
+     "fromY": 168,
+     "toX": 1744,
+     "toY": 168,
+     "curveStrength": 100
+    },
+    "_deleteButton": null
+   },
+   {
+    "from": "delay-1798642628866",
+    "to": "action-1798642628867",
+    "_path": {
+     "fromX": 2004,
+     "fromY": 168,
+     "toX": 2084,
+     "toY": 168,
+     "curveStrength": 100
+    },
+    "_deleteButton": null
+   },
+   {
+    "from": "action-1798642628867",
+    "to": "delay-1798642628868",
+    "_path": {
+     "fromX": 2344,
+     "fromY": 168,
+     "toX": 2424,
+     "toY": 168,
+     "curveStrength": 100
+    },
+    "_deleteButton": null
+   },
+   {
+    "from": "delay-1798642628868",
+    "to": "action-1798642628869",
+    "_path": {
+     "fromX": 2684,
+     "fromY": 168,
+     "toX": 2764,
+     "toY": 168,
+     "curveStrength": 100
+    },
+    "_deleteButton": null
+   },
+   {
+    "from": "action-1798642628869",
+    "to": "delay-1798642628870",
+    "_path": {
+     "fromX": 3024,
+     "fromY": 168,
+     "toX": 384,
+     "toY": 618,
+     "curveStrength": 100
+    },
+    "_deleteButton": null
+   },
+   {
+    "from": "delay-1798642628870",
+    "to": "action-1798642628871",
+    "_path": {
+     "fromX": 644,
+     "fromY": 618,
+     "toX": 724,
+     "toY": 618,
+     "curveStrength": 100
+    },
+    "_deleteButton": null
+   }
+  ]
+ },
+ "is_active": false
+}
